@@ -10,7 +10,7 @@ const D = Math.PI / 180;
 export const toVec = (lat: number, lon: number, r = R) =>
   new THREE.Vector3(r * Math.cos(lat * D) * Math.sin(lon * D), r * Math.sin(lat * D), r * Math.cos(lat * D) * Math.cos(lon * D));
 
-export const KIND_COLOR: Record<LocationKind, string> = { business: '#f5b941', historical: '#c9b8a6', program: '#ff3b2f' };
+export const KIND_COLOR: Record<LocationKind, string> = { business: '#ffc23d', historical: '#36e7ff', program: '#ff3131' };
 
 function Land() {
   const [pos, setPos] = useState<Float32Array | null>(null);
@@ -39,7 +39,7 @@ function Atmosphere() {
   const mat = useMemo(() => new THREE.ShaderMaterial({
     transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
     vertexShader: `varying vec3 vN; void main(){ vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);} `,
-    fragmentShader: `varying vec3 vN; void main(){ float i=pow(0.72-dot(vN,vec3(0,0,1.0)),3.0); gl_FragColor=vec4(1.0,0.35,0.15,1.0)*i*0.55; }`,
+    fragmentShader: `varying vec3 vN; void main(){ float i=pow(0.72-dot(vN,vec3(0,0,1.0)),3.0); gl_FragColor=vec4(0.21,0.9,1.0,1.0)*i*0.7; }`,
   }), []);
   return <mesh material={mat} scale={1.12}><sphereGeometry args={[R, 64, 64]} /></mesh>;
 }
@@ -111,7 +111,7 @@ function Scene({ points, activeId, progress }: { points: GlobePoint[]; activeId:
     g.current.rotation.order = 'XYZ';
     g.current.rotation.y = THREE.MathUtils.lerp(g.current.rotation.y, tY, 0.045);
     g.current.rotation.x = THREE.MathUtils.lerp(g.current.rotation.x, tX, 0.045);
-    const z = 7.6 - (progress.current ?? 0) * 1.0;
+    const z = 6.4;
     s.camera.position.z = THREE.MathUtils.lerp(s.camera.position.z, z, 0.05);
   });
   return (
@@ -126,7 +126,7 @@ function Scene({ points, activeId, progress }: { points: GlobePoint[]; activeId:
 
 export default function Globe({ points, activeId, progress, active }: { points: GlobePoint[]; activeId: string; progress: React.RefObject<number>; active: boolean }) {
   return (
-    <Canvas frameloop={active ? 'always' : 'never'} dpr={[1, 1.75]} camera={{ position: [0, 0, 7.6], fov: 42 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas frameloop={active ? 'always' : 'never'} dpr={[1, 1.75]} camera={{ position: [0, 0, 6.4], fov: 42 }} gl={{ antialias: true, alpha: true }}>
       <Atmosphere />
       <Scene points={points} activeId={activeId} progress={progress} />
     </Canvas>

@@ -57,6 +57,9 @@ export const hero = {
     'Construyendo el futuro a través de la tecnología, el emprendimiento y las experiencias inmersivas.'
   ),
   scroll: t('Scroll to begin', 'Desliza para comenzar'),
+  pill: t('Globally awarded entrepreneur', 'Emprendedor premiado a nivel mundial'),
+  cta1: t('Book Gerardo as a Speaker', 'Invita a Gerardo como conferencista'),
+  cta2: t('Explore Universum VR', 'Explora Universum VR'),
   hud: [
     { k: t('Status', 'Estado'), v: t('Building', 'Construyendo') },
     { k: t('Base', 'Base'), v: same('Panama City · 8.98°N 79.52°W') },
@@ -66,7 +69,7 @@ export const hero = {
 };
 
 export const story = {
-  kicker: t('Chapter 02 — Beyond borders', 'Capítulo 02 — Más allá de las fronteras'),
+  kicker: t('The story', 'La historia'),
   headline: t('A vision without borders.', 'Una visión sin fronteras.'),
   lines: [
     t('Raised across Mexico, Nicaragua, Costa Rica, Bolivia, Chicago, Miami, Portugal and Panama.', 'Creció entre México, Nicaragua, Costa Rica, Bolivia, Chicago, Miami, Portugal y Panamá.'),
@@ -104,7 +107,7 @@ export const story = {
 export type LocationKind = 'business' | 'historical' | 'program';
 export type GlobeLocation = { id: string; city: string; country: L; lat: number; lon: number; kind: LocationKind; note: L; tour?: boolean };
 export const globe = {
-  kicker: t('Chapter 03 — Global footprint', 'Capítulo 03 — Huella global'),
+  kicker: t('Global footprint', 'Huella global'),
   headline: t('Thinking globally. Building beyond borders.', 'Pensar global. Construir más allá de las fronteras.'),
   legend: {
     business: t('Business location', 'Operación de negocio'),
@@ -146,7 +149,7 @@ export const globe = {
 
 export type Venture = { id: string; name: string; role: L; since?: string; where?: string; description?: L; statement?: L; cta?: L; url: string };
 export const ventures = {
-  kicker: t('Chapter 04 — Ventures', 'Capítulo 04 — Empresas'),
+  kicker: t('Ventures', 'Empresas'),
   headline: t('Building the future.', 'Construyendo el futuro.'),
   moreTitle: t('More ventures', 'Más empresas'),
   visit: t('Visit', 'Visitar'),
@@ -167,6 +170,7 @@ export const ventures = {
     { id: 'angels', name: 'Angels & Demons Store', role: t('Co-Founder', 'Cofundador'), since: '2025', url: 'https://angelsdemons.store' },
   ] as Venture[],
   enter: t('Put on the headset.', 'Ponte el visor.'),
+  worldsTitle: t('Worlds you can step into', 'Mundos en los que puedes entrar'),
   worlds: [
     { id: 'ocean', title: t('The deep ocean', 'El océano profundo'), sub: t('Titanic', 'Titanic') },
     { id: 'rome', title: t('Ancient Rome', 'La antigua Roma'), sub: t('The Colosseum', 'El Coliseo') },
@@ -178,7 +182,7 @@ export const ventures = {
 };
 
 export const recognition = {
-  kicker: t('Chapter 05 — Recognition', 'Capítulo 05 — Reconocimientos'),
+  kicker: t('Recognition', 'Reconocimientos'),
   headline: t('Recognized across borders.', 'Reconocido más allá de las fronteras.'),
   fullTitle: t('The full record', 'El registro completo'),
   items: [
@@ -223,7 +227,7 @@ export const recognition = {
 };
 
 export const speaker = {
-  kicker: t('Chapter 06 — Keynote speaker', 'Capítulo 06 — Conferencista'),
+  kicker: t('Keynote speaker', 'Conferencista'),
   headline: t('Ideas that move people.', 'Ideas que mueven personas.'),
   topics: [
     t('Entrepreneurship', 'Emprendimiento'), t('Innovation', 'Innovación'), t('Leadership', 'Liderazgo'),
@@ -232,6 +236,7 @@ export const speaker = {
     t('Resilience and Personal Growth', 'Resiliencia y crecimiento personal'),
   ],
   stagesTitle: t('Stages', 'Escenarios'),
+  topicsTitle: t('Keynote topics', 'Temas de conferencia'),
   stages: [
     { name: 'TEDx', where: 'Minatitlán, Mexico', note: t('“Todos somos unos genios”', '“Todos somos unos genios”') },
     { name: 'United Nations: ECPD Global Youth Forum 2023', where: 'Belgrade, Serbia', note: t('One of 15 speakers', 'Uno de 15 conferencistas') },
@@ -246,7 +251,7 @@ export const speaker = {
 };
 
 export const author = {
-  kicker: t('Chapter 07 — Author & filmmaker', 'Capítulo 07 — Autor y cineasta'),
+  kicker: t('Author & filmmaker', 'Autor y cineasta'),
   headline: t('Words that outlast the moment.', 'Palabras que trascienden el momento.'),
   librariesTitle: t('His books are held in libraries in', 'Sus libros están en bibliotecas de'),
   countries: ['United States', 'Canada', 'Mexico', 'Argentina', 'Denmark', 'Italy', 'Portugal', 'Japan', 'United Kingdom', 'South Korea', 'Taiwan', 'Germany', 'Belgium', 'Norway', 'Brazil', 'Australia', 'New Zealand', 'Kuwait', 'South Africa'],
@@ -260,7 +265,7 @@ export const author = {
 };
 
 export const education = {
-  kicker: t('Chapter 08 — Education', 'Capítulo 08 — Formación'),
+  kicker: t('Education', 'Formación'),
   headline: t('Always a student.', 'Siempre estudiante.'),
   items: [
     { degree: t('Doctor Honoris Causa in Humane Letters', 'Doctorado Honoris Causa en Letras Humanas'), school: 'Universidad del Norte de Tamaulipas (UNT)', where: 'Mazatlán, Mexico · 2023' },
@@ -284,7 +289,7 @@ export const education = {
 
 export type PressItem = { type: 'video' | 'feature' | 'news'; outlet: string; title: string; url: string; yt?: string };
 export const press = {
-  kicker: t('Chapter 09 — Press & media', 'Capítulo 09 — Prensa y medios'),
+  kicker: t('Press & media', 'Prensa y medios'),
   headline: t('In the conversation.', 'En la conversación.'),
   filters: { all: t('All', 'Todo'), video: t('Video', 'Video'), feature: t('Interviews', 'Entrevistas'), news: t('News', 'Noticias') } as Record<string, L>,
   types: { video: t('Video', 'Video'), feature: t('Interview', 'Entrevista'), news: t('News', 'Noticia') } as Record<string, L>,
@@ -323,12 +328,12 @@ export const press = {
 };
 
 export const future = {
-  kicker: t('Chapter 10 — The future', 'Capítulo 10 — El futuro'),
+  kicker: t('The future', 'El futuro'),
   statement: t('The future belongs to those who dare to build it.', 'El futuro pertenece a quienes se atreven a construirlo.'),
 };
 
 export const contact = {
-  kicker: t('Chapter 11 — Contact', 'Capítulo 11 — Contacto'),
+  kicker: t('Contact', 'Contacto'),
   headline: t("Let's build something extraordinary.", 'Construyamos algo extraordinario.'),
   topics: [
     t('Business inquiries', 'Consultas de negocio'), t('Speaking engagements', 'Conferencias'),
@@ -346,6 +351,7 @@ export const contact = {
     { label: 'TED', key: 'ted' }, { label: 'IMDb', key: 'imdb' }, { label: 'Vimeo', key: 'vimeo' },
   ] as { label: string; key: keyof typeof links }[],
   rights: t('All rights reserved.', 'Todos los derechos reservados.'),
+  connect: t('Connect with Gerardo', 'Conecta con Gerardo'),
 };
 
 export const ui = {

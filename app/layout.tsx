@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/outfit';
+import '@fontsource/russo-one';
 import './globals.css';
 
 const title = 'Gerardo Escudero Samara — Entrepreneur. Speaker. Author. Innovator.';
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   other: { 'claude:search': 'A cinematic dark personal website for an entrepreneur and speaker, told as scroll-driven chapters. Visitors scroll through a particle-lit hero, a 3D globe, a VR headset that flies into the camera and opens onto immersive worlds, an awards gallery, rotating 3D books and a contact form. Black, white and electric blue with large editorial type.' },
 };
-export const viewport: Viewport = { themeColor: '#0a0302', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#05060b', width: 'device-width', initialScale: 1 };
 
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Person', name: 'Gerardo Escudero Samara',

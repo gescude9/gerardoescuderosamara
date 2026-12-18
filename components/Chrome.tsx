@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { nav, ui } from '@/content/site';
 import { useLang } from '@/lib/i18n';
 import { scrollToId } from './SmoothScroll';
@@ -7,96 +7,75 @@ import { scrollToId } from './SmoothScroll';
 export default function Chrome() {
   const { lang, setLang, tr } = useLang();
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState('vision');
+  const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
-  const cursor = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
+      setScrolled(scrollY > 40);
       const h = document.documentElement.scrollHeight - innerHeight;
       setProgress(h > 0 ? scrollY / h : 0);
-      let idx = 0;
-      nav.forEach((n, i) => { const el = document.getElementById(n.id); if (el && el.getBoundingClientRect().top < innerHeight * 0.5) idx = i; });
-      setActive(idx);
+      let cur = nav[0].id;
+      for (const n of nav) { const el = document.getElementById(n.id); if (el && el.getBoundingClientRect().top < innerHeight * 0.35) cur = n.id; }
+      setActive(cur);
     };
     onScroll(); addEventListener('scroll', onScroll, { passive: true });
     return () => removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    const c = cursor.current; if (!c) return;
-    let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, raf = 0;
-    const move = (e: PointerEvent) => { tx = e.clientX; ty = e.clientY; const t = e.target as HTMLElement; c.classList.toggle('is-big', !!t.closest('a,button,[data-cursor]')); };
-    const loop = () => { x += (tx - x) * 0.22; y += (ty - y) * 0.22; c.style.transform = `translate3d(${x}px,${y}px,0)`; raf = requestAnimationFrame(loop); };
-    addEventListener('pointermove', move); loop();
-    return () => { removeEventListener('pointermove', move); cancelAnimationFrame(raf); };
-  }, []);
-
-  const go = (id: string) => { setOpen(false); setTimeout(() => scrollToId(id), open ? 350 : 0); };
+  const go = (id: string) => { setOpen(false); scrollToId(id); };
+  const links = nav.filter((n) => n.id !== 'vision');
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-white focus:px-4 focus:py-2 focus:text-black">{tr(ui.skip)}</a>
-      <div className="grain" aria-hidden />
-      <div ref={cursor} className="cursor" aria-hidden />
-
-      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-5 md:px-10 md:py-7">
-        <button onClick={() => go('vision')} className="font-[family-name:var(--font-display)] text-[13px] tracking-[0.35em]" aria-label="Gerardo Escudero Samara — home">
-          <span className="text-white">G</span><span className="text-[#ff3b2f]">·</span><span className="text-white">E</span><span className="text-[#ff3b2f]">·</span><span className="text-white">S</span>
-        </button>
-        <div className="flex items-center gap-6 md:gap-10">
-          <div className="flex items-center gap-2 font-[family-name:var(--font-display)] text-[11px] tracking-[0.25em]" role="group" aria-label="Language">
-            {(['en', 'es'] as const).map((l, i) => (
-              <span key={l} className="flex items-center gap-2">
-                {i > 0 && <span className="opacity-30">/</span>}
-                <button onClick={() => setLang(l)} aria-pressed={lang === l} className={lang === l ? 'opacity-100' : 'opacity-40 hover:opacity-80'}>{l.toUpperCase()}</button>
-              </span>
-            ))}
-          </div>
-          <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="group flex items-center gap-3 font-[family-name:var(--font-display)] text-[11px] tracking-[0.3em]">
-            <span className="hidden md:inline">{open ? '✕' : tr(ui.menu).toUpperCase()}</span>
-            <span className="relative block h-3 w-6" aria-hidden>
-              <span className={`absolute left-0 h-px w-6 bg-[#f5b941] transition-transform duration-500 ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
-              <span className={`absolute left-0 h-px w-6 bg-[#f5b941] transition-transform duration-500 ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black">{tr(ui.skip)}</a>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? 'bg-[#05060b]/80 shadow-[0_1px_0_rgba(255,49,49,.35),0_10px_30px_rgba(0,0,0,.4)] backdrop-blur-xl' : ''}`}>
+        <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-4 px-4 md:px-8">
+          <button onClick={() => go('vision')} className="flex items-center gap-3" aria-label="Gerardo Escudero Samara — home">
+            <span className="relative grid h-9 w-9 place-items-center rounded-full border-2 border-[#36e7ff] shadow-[0_0_16px_rgba(54,231,255,.6),inset_0_0_10px_rgba(54,231,255,.5)]">
+              <span className="font-[family-name:var(--font-display)] text-[12px] text-white">GES</span>
             </span>
+            <span className="hidden font-[family-name:var(--font-display)] text-[13px] uppercase tracking-wide text-white sm:block">Gerardo Escudero Samara</span>
           </button>
+
+          <nav aria-label="Sections" className="hidden items-center gap-1 xl:flex">
+            {links.map((n) => (
+              <button key={n.id} onClick={() => go(n.id)}
+                className={`rounded-lg px-3 py-2 text-[13px] font-semibold transition-all ${active === n.id ? 'bg-[#ff3131]/15 text-white shadow-[inset_0_0_0_1px_rgba(255,49,49,.6),0_0_16px_rgba(255,49,49,.35)]' : 'text-white/65 hover:text-white'}`}>
+                {tr(n.label)}
+              </button>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <div className="flex rounded-full border border-white/20 bg-black/40 p-[3px]" role="group" aria-label="Language">
+              {(['en', 'es'] as const).map((l) => (
+                <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l}
+                  className={`min-h-[32px] min-w-[40px] rounded-full text-[12px] font-extrabold tracking-widest transition-colors ${lang === l ? 'bg-[#ffc23d] text-[#1a0d00]' : 'text-white/70'}`}>{l.toUpperCase()}</button>
+              ))}
+            </div>
+            <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={tr(ui.menu)} className="grid h-10 w-10 place-items-center rounded-xl border border-white/20 xl:hidden">
+              <span className="relative block h-3 w-5" aria-hidden>
+                <span className={`absolute left-0 h-[2px] w-5 rounded bg-[#ffc23d] transition-transform ${open ? 'top-[5px] rotate-45' : 'top-0'}`} />
+                <span className={`absolute left-0 h-[2px] w-5 rounded bg-[#ffc23d] transition-transform ${open ? 'top-[5px] -rotate-45' : 'top-[10px]'}`} />
+              </span>
+            </button>
+          </div>
         </div>
+        <div className="h-[2px] bg-[linear-gradient(90deg,#ff3131,#ffc23d,#36e7ff)] shadow-[0_0_10px_rgba(255,49,49,.7)]" style={{ width: `${progress * 100}%` }} aria-hidden />
       </header>
 
-      {/* Chapter progress rail */}
-      <nav aria-label="Chapters" className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 md:flex">
-        {nav.map((n, i) => (
-          <button key={n.id} onClick={() => go(n.id)} className="group flex items-center gap-3" aria-label={tr(n.label)}>
-            <span className={`font-[family-name:var(--font-display)] text-[10px] tracking-[0.2em] transition-opacity duration-500 opacity-0 group-hover:opacity-80 group-focus-visible:opacity-80`}>
-              {String(i + 1).padStart(2, '0')} {tr(n.label).toUpperCase()}
-            </span>
-            <span className={`block h-px transition-all duration-500 ${i === active ? 'w-8 bg-[#ff3b2f]' : 'w-3 bg-white/30'}`} />
-          </button>
-        ))}
-      </nav>
-      <div className="fixed bottom-0 left-0 z-40 h-[2px] bg-[linear-gradient(90deg,#ff3b2f,#f5b941)]" style={{ width: `${progress * 100}%` }} aria-hidden />
-      {/* HUD readout */}
-      <div className="hud-mono pointer-events-none fixed bottom-4 right-5 z-40 hidden text-white/45 md:block" aria-hidden>
-        <span className="text-[#f5b941]/80">CH {String(active + 1).padStart(2, '0')}</span> · {tr(nav[active].label).toUpperCase()} · {String(Math.round(progress * 100)).padStart(3, '0')}%
-      </div>
-      <div className="pointer-events-none fixed inset-3 z-40 hidden md:block" aria-hidden>
-        {['left-0 top-0 border-l border-t', 'right-0 top-0 border-r border-t', 'left-0 bottom-0 border-l border-b', 'right-0 bottom-0 border-r border-b'].map((c) => <span key={c} className={`absolute h-4 w-4 border-[#f5b941]/40 ${c}`} />)}
-      </div>
-
-      {/* Full-screen menu */}
-      <div className={`fixed inset-0 z-[45] bg-[#050505] transition-[clip-path] duration-[900ms] ease-[cubic-bezier(.7,0,.2,1)] ${open ? '[clip-path:inset(0_0_0_0)]' : '[clip-path:inset(0_0_100%_0)]'}`} aria-hidden={!open}>
-        <div className="flex h-full flex-col justify-center px-6 md:px-20">
-          <ol className="grid gap-1 md:grid-cols-2 md:gap-x-20">
-            {nav.map((n, i) => (
-              <li key={n.id} className="overflow-hidden">
-                <button tabIndex={open ? 0 : -1} onClick={() => go(n.id)} className={`group flex items-baseline gap-4 py-1 text-left transition-transform duration-700 ${open ? 'translate-y-0' : 'translate-y-full'}`} style={{ transitionDelay: open ? `${120 + i * 40}ms` : '0ms' }}>
-                  <span className="kicker w-8">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="display text-[clamp(32px,5.2vw,72px)] text-white/40 transition-colors duration-500 group-hover:text-[#ff3b2f]">{tr(n.label)}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
+      {/* Mobile menu */}
+      <div className={`fixed inset-0 z-40 bg-[#05060b]/95 backdrop-blur-xl transition-opacity duration-300 xl:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`} aria-hidden={!open}>
+        <nav className="grid gap-2 px-5 pt-24">
+          {links.map((n, i) => (
+            <button key={n.id} tabIndex={open ? 0 : -1} onClick={() => go(n.id)}
+              className={`flex items-center justify-between rounded-2xl border px-5 py-4 text-left font-[family-name:var(--font-display)] text-lg uppercase ${active === n.id ? 'border-[#ff3131] bg-[#ff3131]/10 shadow-[0_0_20px_rgba(255,49,49,.35)]' : 'border-white/10'}`}>
+              {tr(n.label)} <span className="text-sm text-[#36e7ff]">{String(i + 1).padStart(2, '0')}</span>
+            </button>
+          ))}
+        </nav>
       </div>
     </>
   );

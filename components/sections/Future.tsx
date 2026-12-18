@@ -19,14 +19,14 @@ export default function Future() {
     const size = () => { const d = Math.min(2, devicePixelRatio); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); };
     size(); addEventListener('resize', size);
     const draw = () => {
-      g.fillStyle = 'rgba(5,5,5,0.35)'; g.fillRect(0, 0, w, h);
+      g.fillStyle = 'rgba(5,6,11,0.35)'; g.fillRect(0, 0, w, h);
       for (const s of stars) {
         const pz = s.z; s.z -= 0.0025 * (1 + speed.current * 8);
         if (s.z <= 0.01) { s.x = Math.random() * 2 - 1; s.y = Math.random() * 2 - 1; s.z = 1; continue; }
         const k = 0.5 / s.z, pk = 0.5 / pz;
         const x = w / 2 + s.x * k * w * 0.5, y = h / 2 + s.y * k * h * 0.5;
         const px = w / 2 + s.x * pk * w * 0.5, py = h / 2 + s.y * pk * h * 0.5;
-        g.strokeStyle = `rgba(${s.z < 0.2 ? '255,170,90' : '230,235,245'},${Math.min(1, (1 - s.z) * 1.2)})`;
+        g.strokeStyle = `rgba(${s.z < 0.2 ? '54,231,255' : '230,235,245'},${Math.min(1, (1 - s.z) * 1.2)})`;
         g.lineWidth = (1 - s.z) * 2; g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke();
       }
       if (running) raf = requestAnimationFrame(draw);
@@ -40,24 +40,22 @@ export default function Future() {
   useEffect(() => {
     const el = root.current; if (!el || reduced) return;
     const ctx = gsap.context(() => {
-      gsap.timeline({ scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: 0.5, onUpdate: (s) => { speed.current = Math.sin(s.progress * Math.PI); } } })
-        .fromTo('[data-f=w]', { opacity: 0, y: 40, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', stagger: 0.12, ease: 'power2.out' })
-        .to({}, { duration: 0.6 });
+      gsap.fromTo('[data-f=w]', { opacity: 0, y: 40, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', stagger: 0.12, duration: 0.9, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 65%' } });
     }, el);
     return () => ctx.revert();
   }, [reduced, lang]);
 
   const words = tr(future.statement).split(' ');
   return (
-    <section id="future" ref={root} className="relative h-[260vh]">
-      <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden">
+    <section id="future" ref={root} className="relative">
+      <div className="relative flex min-h-[80svh] items-center justify-center overflow-hidden">
         <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#050505_85%)]" aria-hidden />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#05060b_85%)]" aria-hidden />
         <div className="relative z-10 px-5 text-center">
-          <p className="kicker mb-10">{tr(future.kicker)}</p>
-          <h2 className="display mx-auto max-w-[1300px] text-[clamp(44px,8vw,140px)]" aria-label={tr(future.statement)}>
+          <p className="mb-8"><span className="pill">{tr(future.kicker)}</span></p>
+          <h2 className="display mx-auto max-w-[1200px] text-[clamp(36px,6.4vw,104px)] text-white glow-text" aria-label={tr(future.statement)}>
             {words.map((w, i) => (
-              <span key={i + w} data-f="w" aria-hidden className={`inline-block ${i >= words.length - 3 ? 'metal' : ''}`}>{w}&nbsp;</span>
+              <span key={i + w} data-f="w" aria-hidden className={`inline-block ${i >= words.length - 3 ? 'grad-text' : ''}`}>{w}&nbsp;</span>
             ))}
           </h2>
         </div>
