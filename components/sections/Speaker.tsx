@@ -5,7 +5,6 @@ import { useLang } from '@/lib/i18n';
 import { cyc } from '@/lib/colors';
 import Head from '../Head';
 import { Fade } from '../Reveal';
-import { scrollToId } from '../SmoothScroll';
 
 export default function Speaker() {
   const { tr } = useLang();
@@ -58,7 +57,6 @@ export default function Speaker() {
                   style={{ borderColor: `${cyc(i)}aa`, background: `${cyc(i)}14`, boxShadow: `0 0 16px ${cyc(i)}33` }}>{tr(t)}</li>
               ))}
             </ul>
-            <button onClick={() => scrollToId('contact')} className="btn btn-neon mt-8">{tr(speaker.cta)}</button>
           </div>
           <div>
             <h3 className="display mb-5 text-[22px] text-white glow-arc">{tr(speaker.stagesTitle)}</h3>

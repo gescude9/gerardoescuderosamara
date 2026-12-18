@@ -58,7 +58,7 @@ export const hero = {
   ),
   scroll: t('Scroll to begin', 'Desliza para comenzar'),
   pill: t('Globally awarded entrepreneur', 'Emprendedor premiado a nivel mundial'),
-  cta1: t('Book Gerardo as a Speaker', 'Invita a Gerardo como conferencista'),
+  cta1: t('Explore his story', 'Conoce su historia'),
   cta2: t('Explore Universum VR', 'Explora Universum VR'),
   hud: [
     { k: t('Status', 'Estado'), v: t('Building', 'Construyendo') },
@@ -247,7 +247,6 @@ export const speaker = {
     { name: 'Global Entrepreneurship Bootcamp', where: 'Kathmandu, Nepal', note: t('Mentor & speaker', 'Mentor y conferencista') },
   ],
   video: { title: t('TEDx talk — “Todos somos unos genios”', 'Charla TEDx — “Todos somos unos genios”'), embed: 'https://embed.ted.com/talks/gerardo_escudero_samara_todos_somos_unos_genios', url: 'https://www.ted.com/talks/gerardo_escudero_samara_todos_somos_unos_genios', play: t('Play talk', 'Ver charla') },
-  cta: t('Book Gerardo as a Speaker', 'Invita a Gerardo como conferencista'),
 };
 
 export const author = {
@@ -336,7 +335,7 @@ export const contact = {
   kicker: t('Contact', 'Contacto'),
   headline: t("Let's build something extraordinary.", 'Construyamos algo extraordinario.'),
   topics: [
-    t('Business inquiries', 'Consultas de negocio'), t('Speaking engagements', 'Conferencias'),
+    t('Business inquiries', 'Consultas de negocio'),
     t('Investment opportunities', 'Oportunidades de inversión'), t('Strategic partnerships', 'Alianzas estratégicas'),
     t('Media inquiries', 'Prensa y medios'),
   ],

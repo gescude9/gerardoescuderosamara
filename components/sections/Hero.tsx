@@ -41,7 +41,7 @@ export default function Hero() {
             {story.stats.map((s) => <li key={s.n} className="chip"><b>{s.n}</b> {tr(s.l)}</li>)}
           </ul>
           <div {...show(760, 'mt-9 flex flex-wrap gap-3')}>
-            <button className="btn btn-neon" onClick={() => scrollToId('contact')}>{tr(hero.cta1)}</button>
+            <button className="btn btn-neon" onClick={() => scrollToId('story')}>{tr(hero.cta1)}</button>
             <button className="btn btn-ghost" onClick={() => scrollToId('ventures')}>{tr(hero.cta2)} →</button>
           </div>
         </div>
